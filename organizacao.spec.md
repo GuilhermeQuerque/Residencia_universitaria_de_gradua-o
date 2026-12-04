@@ -4,7 +4,7 @@
 > Serve para que qualquer programador (ou agente) saiba **onde cada arquivo mora**, **como nomear** e **o que não versionar** — sem precisar deduzir por leitura de código.
 > **Contexto geral** (stack, regras técnicas, RBAC, rotas gerais, ambiente) está em **`contexto.md`** — leia antes.
 > **Roadmap do site:** `update_spec/andamento.spec.md`.
-> **Última atualização:** 28/10/2026
+> **Última atualização:** 04/12/2026
 
 ---
 
@@ -33,6 +33,7 @@ Duas metas:
 ```
 PROJETO_SITE/
 ├── AGENTS.md                  → índice de leitura (ponto de entrada para agentes)
+├── CLAUDE.md                  → índice de leitura para o Claude Code (mesmo papel do AGENTS.md)
 ├── contexto.md                → contexto geral do site (read-once)
 ├── organizacao.spec.md        → este spec (organização de diretórios e arquivos)
 ├── manage.py                  → entrypoint do Django
@@ -94,6 +95,7 @@ Só entram na raiz: **configuração do projeto**, **ponto de entrada do Django*
 | Item | Onde | Regra |
 |---|---|---|
 | `AGENTS.md` | raiz | Índice de leitura. Não cresce — aponta para os outros docs. |
+| `CLAUDE.md` | raiz | Índice de leitura para o Claude Code. Mesmo papel do `AGENTS.md`: aponta para os outros docs e concentra os comandos do ambiente e os gotchas (venv quebrado na montagem, `SECRET_KEY`, SQLite/WAL). |
 | `contexto.md` | raiz | Contexto geral. Único lugar para stack, RBAC, rotas gerais, ambiente. |
 | `organizacao.spec.md` | raiz | Este spec. Único spec fora de `specs/` (por ser regra transversal, não de página). |
 | `manage.py` | raiz | Padrão do Django. |
@@ -281,6 +283,7 @@ O `push.sh` **recusa o commit** se algum desses já estiver rastreado — ver `c
 | Documento | O que diz sobre organização |
 |---|---|
 | `AGENTS.md` | Ordem de leitura e índice de documentos (inclui este spec e `specs/`). |
+| `CLAUDE.md` | Onde cada arquivo mora (checklist de commit), comandos do ambiente e os gotchas que quebram o build. |
 | `contexto.md` §10, §11 | Estrutura de apps e onde está cada tipo de documento. |
 | `update_spec/andamento.spec.md` §4 | Itens transversais (ex.: pasta `static/`, `MEDIA_URL`/`MEDIA_ROOT`). |
 | `update_spec/regras_atualizacao.md` | Formato padrão dos specs e índice de documentos. |

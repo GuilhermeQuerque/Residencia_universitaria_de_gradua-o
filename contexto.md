@@ -4,7 +4,7 @@
 > Ele reúne, em um só lugar, o que é **igual para o site inteiro** — stack, regras, permissões, rotas, ambiente — para que a IA já comece entendendo o projeto sem precisar deduzir de outros arquivos.
 > Ele é **geral** (vale para todas as páginas/módulos). O que é específico de uma página vive no spec daquela página (ex.: `specs/noticias.spec.md`).
 >
-> **Última atualização:** 28/10/2026
+> **Última atualização:** 04/12/2026
 
 ---
 
@@ -111,7 +111,9 @@ O site atualiza os residentes, facilita comunicação entre vendedores e comprad
 
 ```bash
 # --- caminhos ---
-# Local (via SSHFS montado de root@10.2.184.170:/home):
+# Checkout local (neste ambiente):
+/home/guizo/servidor_residencia/PROJETO_SITE
+# Local via SSHFS montado de root@10.2.184.170:/home:
 /home/guizo/servidor_residencia/residencia/PROJETO_SITE
 # No servidor (caminho real):
 /home/residencia/PROJETO_SITE
@@ -223,6 +225,7 @@ export IMPRESSORA_IP="10.1.168.164"
 | Documento | Tipo | Quando ler |
 |---|---|---|
 | `contexto.md` (este) | **Geral** — leitura inicial | **Sempre, 1x por sessão** |
+| `CLAUDE.md` | **Índice** — comandos, arquitetura, gotchas | No Claude Code: ponto de entrada junto com o `AGENTS.md` |
 | `organizacao.spec.md` | **Spec de organização** | Ao criar/mover/renomear arquivos e pastas |
 | `specs/noticias.spec.md` | Spec do **módulo/página** | Ao trabalhar na Página 1 / Notícias |
 | `update_spec/andamento.spec.md` | **Vivo** — roadmap (módulos, status, rotas previstas) | Quando o escopo/status do projeto muda |
@@ -236,4 +239,5 @@ export IMPRESSORA_IP="10.1.168.164"
 - O `dashboard` ainda ocupa `/` com `@login_required`; o plano é movê-lo para `/painel/` e deixar `/` para a home de notícias (público).
 - Sem `Pillow` ainda — o upload de imagens das notícias exigirá configurar isso (ver `specs/noticias.spec.md` §13).
 - `MEDIA_URL`/`MEDIA_ROOT` e a pasta `static/` **já estão configurados** (27/10/2026) e a imagem do header está em `static/impressoras/imagens/cabecalho_residencia.jpg`. O que falta é o `MEDIA_ROOT` com subpastas de `upload_to` em produção (ver `organizacao.spec.md` §4.6).
+- `controle/views.py` usa `make_password` na view `registrar` **sem importá-lo** — `NameError` no cadastro sempre que CPF ou inscrição forem preenchidos.
 
